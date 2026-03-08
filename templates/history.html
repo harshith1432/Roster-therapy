@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roast History | RoastTherapy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dark-theme">
+    <div class="glass-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-fire-flame-curved"></i> RoastTherapy
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('history') }}" class="active">History</a>
+        </div>
+    </nav>
+
+    <main class="container history-container">
+        <section class="hero-section small-hero">
+            <h1 class="gradient-text">Wall of Shame</h1>
+            <p class="subtitle">Looking back at past roasts.</p>
+        </section>
+
+        <div class="history-list">
+            {% if history %}
+            {% for item in history %}
+            <div class="history-item glass-panel">
+                <div class="history-header">
+                    <span class="history-date">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                    <span class="level-badge level-{{ item.intensity_level }}">Level {{ item.intensity_level }}</span>
+                </div>
+                <div class="history-body">
+                    <div class="user-input-block">
+                        <i class="fa-solid fa-user"></i>
+                        <p class="history-input">"{{ item.user_input }}"</p>
+                    </div>
+                    <div class="ai-roast-block mt-3">
+                        <i class="fa-solid fa-robot"></i>
+                        <p class="history-roast">{{ item.generated_roast }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="glass-panel text-center p-5 empty-state">
+                <p>No roasts yet. Go ahead, don't be shy!</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoastTherapy | Funny Roasting Wait-What</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="glass-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-fire-flame-curved"></i> RoastTherapy
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('history') }}">History</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1 class="gradient-text">Ready to get roasted?</h1>
+            <p class="subtitle">Enter a statement, situation, or complaint, and let our AI serve you a funny, ego-checking reality check.</p>
+        </section>
+
+        <div class="app-card glass-panel">
+            <form id="roast-form" class="roast-form">
+                <div class="input-group">
+                    <label for="user-input">Spill the tea (or your problems):</label>
+                    <textarea id="user-input" name="input" rows="4" placeholder="e.g., I failed my exam today..." required></textarea>
+                </div>
+                
+                <div class="controls-group">
+                    <div class="intensity-slider-container">
+                        <label for="intensity">Roast Level: <span id="intensity-val" class="level-badge level-1">Friendly Tease</span></label>
+                        <input type="range" id="intensity" name="intensity" min="1" max="3" value="1" class="slider">
+                        <div class="slider-labels">
+                            <span>1</span>
+                            <span>2</span>
+                            <span>3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" id="submit-btn" class="btn primary-btn btn-animate">
+                        <i class="fa-solid fa-fire"></i> Roast Me!
+                    </button>
+                    <!-- Voice Input Button using Web Speech API -->
+                    <button type="button" id="voice-input-btn" class="btn secondary-btn" title="Use Voice Input">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <span id="recording-status" class="hidden indicator-text text-red fade-blink">Recording...</span>
+                </div>
+            </form>
+
+            <div id="loading-spinner" class="spinner-container hidden">
+                <div class="spinner"></div>
+                <p>Cooking up a roast...</p>
+            </div>
+
+            <div id="result-container" class="result-container hidden">
+                <h3 class="result-label">Your Roast:</h3>
+                <div class="roast-box">
+                    <p id="roast-text">...</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="play-voice-btn" class="btn outline-btn">
+                        <i class="fa-solid fa-volume-high"></i> Play Audio
+                    </button>
+                    <!-- Hidden audio player -->
+                    <audio id="audio-player" class="hidden"></audio>
+                </div>
+                <!-- Loading text for audio -->
+                <p id="audio-loading" class="hidden text-sm fade-text">Generating voice...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Built for a laugh. Not to be taken seriously. 💖</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
