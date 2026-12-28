@@ -1,5 +1,7 @@
 # RoastTherapy 🔥🤖
 
+[![CI](https://github.com/harshith1432/Roster-therapy/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Roster-therapy/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 **RoastTherapy** is an AI-powered funny roasting and stress-relief platform. Rather than taking life’s minor inconveniences too seriously, RoastTherapy turns your complaints, situations, or mistakes into hilarious, ego-checking, sarcastic roasts. It's designed to help you laugh off the stress!
 
 ## ✨ Features
